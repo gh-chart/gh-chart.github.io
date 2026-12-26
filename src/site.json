@@ -1,0 +1,101 @@
+{
+  "name": "gh-chart",
+  "tagline": {
+    "en": "How to chart on GitHub — pick the right tool for every surface.",
+    "zh": "在 GitHub 上画图 —— 每种场景该用哪种工具。"
+  },
+  "site": "https://gh-chart.github.io",
+  "repo": "https://github.com/gh-chart/gh-chart",
+  "groups": [
+    {
+      "id": "guides",
+      "en": "Guides",
+      "zh": "指南"
+    },
+    {
+      "id": "skill",
+      "en": "The skill",
+      "zh": "技能"
+    }
+  ],
+  "nav": {
+    "en": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Guides",
+        "href": "/docs/routing/"
+      },
+      {
+        "label": "Skill",
+        "href": "/docs/install/"
+      }
+    ],
+    "zh": [
+      {
+        "label": "首页",
+        "href": "/zh/"
+      },
+      {
+        "label": "指南",
+        "href": "/zh/docs/routing/"
+      },
+      {
+        "label": "技能",
+        "href": "/zh/docs/install/"
+      }
+    ]
+  },
+  "project": {
+    "en": [
+      {
+        "label": "Skill repository",
+        "href": "https://github.com/gh-chart/gh-chart"
+      },
+      {
+        "label": "mermaid-cookbook",
+        "href": "https://github.com/mermaid-cookbook/mermaid-cookbook"
+      },
+      {
+        "label": "x-cmd draw",
+        "href": "https://x-cmd.com/draw"
+      }
+    ],
+    "zh": [
+      {
+        "label": "技能仓库",
+        "href": "https://github.com/gh-chart/gh-chart"
+      },
+      {
+        "label": "mermaid-cookbook",
+        "href": "https://github.com/mermaid-cookbook/mermaid-cookbook"
+      },
+      {
+        "label": "x-cmd draw",
+        "href": "https://x-cmd.com/draw"
+      }
+    ]
+  },
+  "switch": {
+    "en": {
+      "label": "中文",
+      "hreflang": "zh",
+      "aria": "切换到中文"
+    },
+    "zh": {
+      "label": "English",
+      "hreflang": "en",
+      "aria": "Switch to English"
+    }
+  },
+  "ad": {
+    "enabled": false,
+    "slot": "carbon"
+  },
+  "product": {
+    "en": "GitHub charting",
+    "zh": "GitHub 画图"
+  }
+}

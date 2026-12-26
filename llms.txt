@@ -1,0 +1,62 @@
+# gh-chart
+
+> How to chart on GitHub — pick the right tool for every surface.
+
+gh-chart is a routing skill (and this site) for drawing charts anywhere on
+GitHub. It answers one question: given where the chart will land and what the
+data looks like, which tool should produce it?
+
+## The rule
+
+Match the tool to the surface first, then to the data.
+
+- **Text chart** — commit messages, CI logs, terminals, `gh` CLI output. The
+  only thing that survives plain text. Under 80 columns.
+- **Mermaid** — READMEs, issues, PR descriptions, wikis, release notes. Logic
+  the reader can click through, and the repo can version as source.
+- **x-cmd draw** — data charts, benchmarks, dense architecture diagrams, and
+  anything that also has to work in a terminal, an email or a PDF. The chart
+  definition is a URL; the data stays readable.
+
+## The skill
+
+    https://github.com/gh-chart/gh-chart/tree/main/skills/gh-chart
+
+- SKILL.md — https://raw.githubusercontent.com/gh-chart/gh-chart/main/skills/gh-chart/SKILL.md
+- references/routing-matrix.md — https://raw.githubusercontent.com/gh-chart/gh-chart/main/skills/gh-chart/references/routing-matrix.md
+- references/x-cmd-draw-recipes.md — https://raw.githubusercontent.com/gh-chart/gh-chart/main/skills/gh-chart/references/x-cmd-draw-recipes.md
+- examples/ — https://github.com/gh-chart/gh-chart/tree/main/skills/gh-chart/examples
+
+Install it by telling an agent to read the raw SKILL.md URL, or by copying
+`skills/gh-chart/` into a skills directory.
+
+## The guides on this site
+
+- Home — https://gh-chart.github.io/
+- The three-tier routing rule — https://gh-chart.github.io/docs/routing/
+- Which chart works where on GitHub — https://gh-chart.github.io/docs/surfaces/
+- Text charts for terminals, commits and CI logs — https://gh-chart.github.io/docs/text/
+- Mermaid on GitHub: what survives the trip — https://gh-chart.github.io/docs/mermaid/
+- Data and architecture charts with x-cmd draw — https://gh-chart.github.io/docs/draw/
+- Generating charts in GitHub Actions — https://gh-chart.github.io/docs/actions/
+- Install the gh-chart skill — https://gh-chart.github.io/docs/install/
+
+Chinese versions live under /zh/ with the same slugs.
+
+## Neighbours
+
+- mermaid-cookbook — https://github.com/mermaid-cookbook/mermaid-cookbook — Mermaid
+  syntax and diagram types that are known to render.
+- x-cmd draw — https://github.com/x-cmd/draw — the SVG renderer behind the URLs.
+- textchart — https://github.com/textchart/textchart — charts as characters.
+
+## Facts worth knowing
+
+- GitHub runs Mermaid 12.3.0. The 37 diagram types of Mermaid 12 all work;
+  `zenuml`, `json`, `yaml` and `c4-beta` do not.
+- A Mermaid source over 50,000 characters is not rendered at all.
+- GitHub's `securityLevel`, `startOnLoad` and `maxTextSize` cannot be changed
+  by an init directive.
+- The job summary ($GITHUB_STEP_SUMMARY) takes no Mermaid block, and only
+  resolves images from absolute URLs.
+- A hosted x-cmd draw URL is a public URL. Do not put private data in one.

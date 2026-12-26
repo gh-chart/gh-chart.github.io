@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Install the gh-chart skill — gh-chart</title>
+<meta name="description" content="Three ways to put the gh-chart routing skill into an agent — a URL prompt, a local skills folder, or a project copy." />
+<link rel="canonical" href="https://gh-chart.github.io/docs/install/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://gh-chart.github.io/docs/install/" />
+<meta property="og:title" content="Install the gh-chart skill — gh-chart" />
+<meta property="og:description" content="Three ways to put the gh-chart routing skill into an agent — a URL prompt, a local skills folder, or a project copy." />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="Install the gh-chart skill — gh-chart" />
+<meta name="twitter:description" content="Three ways to put the gh-chart routing skill into an agent — a URL prompt, a local skills folder, or a project copy." />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/docs/install/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/docs/install/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/docs/install/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gh-chart.github.io/docs/install/#article",
+      "headline": "Install the gh-chart skill",
+      "description": "Three ways to put the gh-chart routing skill into an agent — a URL prompt, a local skills folder, or a project copy.",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "url": "https://gh-chart.github.io/docs/install/",
+      "author": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://gh-chart.github.io/docs/routing/#docs"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gh-chart.github.io/docs/install/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gh-chart",
+          "item": "https://gh-chart.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://gh-chart.github.io/docs/routing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Install the gh-chart skill",
+          "item": "https://gh-chart.github.io/docs/install/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub charting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/docs/routing/" aria-current="page">Guides</a>
+    <a href="/docs/install/">Skill</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/zh/docs/install/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></button>
+    <a class="item lvl2" href="/docs/routing/">The three-tier routing rule</a>
+    <a class="item lvl2" href="/docs/surfaces/">Which chart works where on GitHub</a>
+    <a class="item lvl2" href="/docs/text/">Text charts for terminals, commits and CI logs</a>
+    <a class="item lvl2" href="/docs/mermaid/">Mermaid on GitHub: what survives the trip</a>
+    <a class="item lvl2" href="/docs/draw/">Data and architecture charts with x-cmd draw</a>
+    <a class="item lvl2" href="/docs/actions/">Generating charts in GitHub Actions</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The skill</span></button>
+    <a class="item lvl2 current" href="/docs/install/">Install the gh-chart skill</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">Skill repository</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">gh-chart</a> › <a href="/docs/routing/">Guides</a> › Install the gh-chart skill</p>
+  <h1>Install the gh-chart skill</h1>
+<p>The skill is one folder. It has no dependencies, no runtime and no configuration.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>skills/gh-chart/</span></span>
+<span class="line"><span>├── SKILL.md</span></span>
+<span class="line"><span>├── references/</span></span>
+<span class="line"><span>│   ├── routing-matrix.md</span></span>
+<span class="line"><span>│   └── x-cmd-draw-recipes.md</span></span>
+<span class="line"><span>└── examples/</span></span>
+<span class="line"><span>    ├── actions-summary.yml</span></span>
+<span class="line"><span>    └── pr-comment.yml</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Every relative path inside it is rooted at <code>skills/gh-chart/</code>, so the folder works unchanged in <code>~/.claude/skills/</code>, in a project's <code>.claude/skills/</code>, or in <code>.skills/</code>.</p>
+<h2 id="option-1-the-url-prompt" tabindex="-1">Option 1 — the URL prompt</h2>
+<p>Works with any agent that can fetch a URL and read Markdown. No install, nothing to keep in sync.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>Read and follow https://raw.githubusercontent.com/gh-chart/gh-chart/main/skills/gh-chart/SKILL.md</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Claude Code, Codex, Cursor and Copilot all take this shape of instruction. To make it permanent in Claude Code, drop that sentence into <code>CLAUDE.md</code>.</p>
+<h2 id="option-2-a-local-skills-folder" tabindex="-1">Option 2 — a local skills folder</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> git</span><span style="color:#9ECBFF"> clone</span><span style="color:#79B8FF"> --depth</span><span style="color:#79B8FF"> 1</span><span style="color:#9ECBFF"> https://github.com/gh-chart/gh-chart.git</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> cp</span><span style="color:#79B8FF"> -r</span><span style="color:#9ECBFF"> gh-chart/skills/gh-chart</span><span style="color:#9ECBFF"> ~/.claude/skills/gh-chart</span></span>
+<span class="line"></span></code></pre>
+<p>That gives <code>~/.claude/skills/gh-chart/SKILL.md</code>, which Claude Code discovers on its own. For a project-scoped install, copy it into <code>.claude/skills/</code> in the repository instead.</p>
+<p>Other agents use the same layout with a different folder: <code>.skills/gh-chart/</code>, <code>.cursor/rules/</code>, <code>.github/copilot-instructions/</code>. The content does not change — only where it sits.</p>
+<h2 id="option-3-the-whole-repo-skills-and-all" tabindex="-1">Option 3 — the whole repo, skills and all</h2>
+<p>If you want to keep the skill up to date with <code>git pull</code>:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/gh-chart/gh-chart.git</span><span style="color:#9ECBFF"> ~/.config/gh-chart</span></span>
+<span class="line"></span></code></pre>
+<p>Then point your agent at <code>~/.config/gh-chart/skills/gh-chart/SKILL.md</code>. The repository is designed to hold more than one skill later, so the skill folder is one level down on purpose.</p>
+<h2 id="what-it-does-when-it-is-loaded" tabindex="-1">What it does when it is loaded</h2>
+<p>The agent is told to do two things before it draws anything:</p>
+<ol>
+<li><strong>Establish the target surface.</strong> README, issue, PR, commit message, CI summary, terminal. The surface decides what can render.</li>
+<li><strong>Establish the data shape.</strong> Logic, a few numbers, a series, a benchmark, an architecture.</li>
+</ol>
+<p>From those two answers comes the tier: a text chart, a Mermaid block, or an x-cmd draw URL. The skill carries the support matrix, the draw recipes and the CI examples so the agent does not have to remember the details — and it does not have to guess.</p>
+<h2 id="what-it-hands-off" tabindex="-1">What it hands off</h2>
+<ul>
+<li><strong><code>mermaid-cookbook</code></strong> — when the diagram <em>type</em> or the Mermaid <em>syntax</em> is the hard part. Gallery: <a href="https://x-cmd.com/mermaid/gallery">https://x-cmd.com/mermaid/gallery</a></li>
+<li><strong><code>x-cmd draw</code></strong> — when the answer is a data chart, a dense architecture diagram, or anything that must survive outside the browser. Explorer: <a href="https://x-cmd.com/draw/explore">https://x-cmd.com/draw/explore</a></li>
+</ul>
+<h2 id="keeping-it-honest" tabindex="-1">Keeping it honest</h2>
+<p>The skill is only useful if it does not invent facts about what GitHub renders. The support matrix in <code>references/routing-matrix.md</code> is the authority, and it is written from measurements against GitHub, not from memory. If you find a surface that behaves differently, that matrix is the file to fix — and the fix is a measurement, not an opinion.</p>
+<h2 id="links" tabindex="-1">Links</h2>
+<ul>
+<li>Skill repository: <a href="https://github.com/gh-chart/gh-chart">https://github.com/gh-chart/gh-chart</a></li>
+<li>Site: <a href="https://gh-chart.github.io">https://gh-chart.github.io</a></li>
+<li>Mermaid cookbook: <a href="https://github.com/mermaid-cookbook/mermaid-cookbook">https://github.com/mermaid-cookbook/mermaid-cookbook</a></li>
+<li>x-cmd draw: <a href="https://github.com/x-cmd/draw">https://github.com/x-cmd/draw</a></li>
+</ul>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#option-1-the-url-prompt">Option 1 — the URL prompt</a>
+      <a class="item anchor" href="#option-2-a-local-skills-folder">Option 2 — a local skills folder</a>
+      <a class="item anchor" href="#option-3-the-whole-repo-skills-and-all">Option 3 — the whole repo, skills and all</a>
+      <a class="item anchor" href="#what-it-does-when-it-is-loaded">What it does when it is loaded</a>
+      <a class="item anchor" href="#what-it-hands-off">What it hands off</a>
+      <a class="item anchor" href="#keeping-it-honest">Keeping it honest</a>
+      <a class="item anchor" href="#links">Links</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">gh-chart</a> · <a href="/docs/routing/">Guides</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/zh/docs/install/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

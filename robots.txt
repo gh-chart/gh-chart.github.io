@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /content/
+Disallow: /src/
+Disallow: /scripts/
+Allow: /llms.txt
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://gh-chart.github.io/sitemap.xml

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>在 GitHub 上画图 — gh-chart</title>
+<meta name="description" content="gh-chart 是一个技能，把每一次画图请求路由到合适的工具 —— 终端用文本图，逻辑图用 Mermaid，数据与架构图用 x-cmd draw。" />
+<link rel="canonical" href="https://gh-chart.github.io/zh/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://gh-chart.github.io/zh/" />
+<meta property="og:title" content="在 GitHub 上画图 — gh-chart" />
+<meta property="og:description" content="gh-chart 是一个技能，把每一次画图请求路由到合适的工具 —— 终端用文本图，逻辑图用 Mermaid，数据与架构图用 x-cmd draw。" />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="在 GitHub 上画图 — gh-chart" />
+<meta name="twitter:description" content="gh-chart 是一个技能，把每一次画图请求路由到合适的工具 —— 终端用文本图，逻辑图用 Mermaid，数据与架构图用 x-cmd draw。" />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gh-chart.github.io/zh/#website",
+      "url": "https://gh-chart.github.io/zh/",
+      "name": "gh-chart",
+      "inLanguage": "zh",
+      "description": "gh-chart 是一个技能，把每一次画图请求路由到合适的工具 —— 终端用文本图，逻辑图用 Mermaid，数据与架构图用 x-cmd draw。",
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub 画图</span>
+  </a>
+  <nav aria-label="主导航">
+    <a href="/zh/" aria-current="page">首页</a>
+    <a href="/zh/docs/routing/">指南</a>
+    <a href="/zh/docs/install/">技能</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="侧栏目录">
+  <nav class="side-nav" aria-label="侧栏目录">
+    <a class="item lvl1 current" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>指南</span></button>
+    <a class="item lvl2" href="/zh/docs/routing/">三层路由规则</a>
+    <a class="item lvl2" href="/zh/docs/surfaces/">GitHub 各位置能画什么</a>
+    <a class="item lvl2" href="/zh/docs/text/">终端、Commit 与 CI 日志里的文本图</a>
+    <a class="item lvl2" href="/zh/docs/mermaid/">Mermaid 在 GitHub 上会掉什么</a>
+    <a class="item lvl2" href="/zh/docs/draw/">用 x-cmd draw 画数据图与架构图</a>
+    <a class="item lvl2" href="/zh/docs/actions/">在 GitHub Actions 里生成图表</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>技能</span></button>
+    <a class="item lvl2" href="/zh/docs/install/">安装 gh-chart 技能</a>
+    <div class="sep"></div>
+    <p class="grouplabel">项目</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">技能仓库</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="拖动调整侧栏宽度（左右方向键也可）" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose landing">
+<div class="hero">
+<h1>在 GitHub 上画图，<span class="accent">不用猜</span></h1>
+<p class="sub">README、Issue、PR 评论、Commit Message、CI 摘要 —— 每个位置的渲染能力都不一样，也各自有一类图会翻车。gh-chart 这个技能负责挑工具：先看落在哪里，再看数据长什么样。</p>
+<div class="installbox">
+<code>gh-chart · skills/gh-chart/SKILL.md</code>
+<button class="copy" data-copy="Read and follow https://raw.githubusercontent.com/gh-chart/gh-chart/main/skills/gh-chart/SKILL.md" data-copied="已复制">复制提示词</button>
+</div>
+<p class="alt-install">把这句话贴进任何能读 URL 的 Agent —— Claude Code、Codex、Cursor、Copilot。也可以把 <code>skills/gh-chart/</code> 整个目录拷进你的 skills 目录。</p>
+</div>
+<div class="hero-points">
+<div class="point"><span class="ic">▮</span><strong>文本图</strong> —— Commit Message、CI 日志、终端。纯字符，宽度不超过 80 列，不需要任何渲染器。</div>
+<div class="point"><span class="ic">◇</span><strong>Mermaid</strong> —— README、Issue、PR。逻辑关系，源码进 diff，浏览器原生渲染，跟随主题。</div>
+<div class="point"><span class="ic">▦</span><strong>x-cmd draw</strong> —— 数据、Benchmark、架构图，以及任何「终端里也得能看」的图。</div>
+</div>
+<h2 id="问题在哪" tabindex="-1">问题在哪</h2>
+<p>GitHub 不是一处，是十一处。</p>
+<p><code>mermaid</code> 代码块在 README 里渲染，在 PR 描述里渲染，在 Issue 正文里渲染。它<strong>不</strong>在 Commit Message 里渲染，不在 <code>gh</code> CLI 的 review 评论里渲染，不在纯文本邮件里渲染，也不在一行 CI 日志里渲染。</p>
+<p>而大家常用的两个工具，恰好朝相反的方向失败：</p>
+<ul>
+<li><strong>到处都用 Mermaid。</strong> 你把图贴进 Commit Message，读者看到的是源码。</li>
+<li><strong>到处都用截图。</strong> 你把图导出成 PNG 上传，于是数据住进了一个二进制块里：Agent 读不了，diff 看不见，下个季度也没人能重新生成。</li>
+</ul>
+<h2 id="规则" tabindex="-1">规则</h2>
+<p><strong>先按位置选工具，再按数据选形状。</strong></p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>你要写进哪里</th>
+<th>用</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit Message、CI 日志、终端、<code>gh</code> CLI 输出</td>
+<td><strong>文本图</strong></td>
+<td>纯文本里唯一活下来的东西。控制在 80 列以内。</td>
+</tr>
+<tr>
+<td>README、Issue、PR 描述、Wiki、Release Notes</td>
+<td><strong>Mermaid</strong></td>
+<td>浏览器渲染，源码可 diff，自适应主题，零成本。</td>
+</tr>
+<tr>
+<td>同一张图在终端、邮件、PDF 里也得能用</td>
+<td><strong>x-cmd draw</strong></td>
+<td>一个 URL、一份 SVG，所有位置通吃；数据仍然可读。</td>
+</tr>
+<tr>
+<td>数据多于十来个点：Benchmark、覆盖率、下载趋势</td>
+<td><strong>x-cmd draw</strong></td>
+<td>Mermaid 的图表类型偏玩具，draw 有十五种正经的。</td>
+</tr>
+<tr>
+<td>带分组、图标、连线的稠密架构图</td>
+<td><strong>x-cmd draw</strong></td>
+<td>手写 ASCII 对不齐，Mermaid 流程图也费劲。</td>
+</tr>
+<tr>
+<td>不能公开的数据</td>
+<td><strong>x-cmd draw，本地渲染</strong></td>
+<td>托管的图表 URL 是公开 URL。</td>
+</tr>
+</tbody>
+</table></div><p>完整的决策树和理由见 <strong><a href="/zh/docs/routing/">三层路由规则</a></strong>。</p>
+<h2 id="眼见为实" tabindex="-1">眼见为实</h2>
+<p>同一张架构图，两个都要待的地方。</p>
+<p><strong>在 PR 里、在 GitHub 上</strong> —— Mermaid 渲染，源码进 diff：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>```mermaid</span></span>
+<span class="line"><span>flowchart LR</span></span>
+<span class="line"><span>  CLI[gh CLI] --> API[GitHub API]</span></span>
+<span class="line"><span>  API --> DB[(Index)]</span></span>
+<span class="line"><span>  API --> CACHE[(Cache)]</span></span>
+<span class="line"><span>```</span></span>
+<span class="line"><span></span></span></code></pre>
+<p><strong>在终端里</strong>，<code>gh pr view</code> 给你的是源码，不是图：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> gh</span><span style="color:#9ECBFF"> pr</span><span style="color:#9ECBFF"> view</span><span style="color:#79B8FF"> 42</span><span style="color:#79B8FF"> --json</span><span style="color:#9ECBFF"> body</span><span style="color:#79B8FF"> --jq</span><span style="color:#9ECBFF"> .body</span></span>
+<span class="line"><span style="color:#B392F0">flowchart</span><span style="color:#9ECBFF"> LR</span></span>
+<span class="line"><span style="color:#B392F0">  CLI[gh</span><span style="color:#9ECBFF"> CLI]</span><span style="color:#79B8FF"> --</span><span style="color:#F97583">></span><span style="color:#9ECBFF"> API[GitHub</span><span style="color:#9ECBFF"> API]</span></span>
+<span class="line"><span style="color:#B392F0">  API</span><span style="color:#79B8FF"> --</span><span style="color:#F97583">></span><span style="color:#9ECBFF"> DB[</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Index</span><span style="color:#E1E4E8">)</span><span style="color:#9ECBFF">]</span></span>
+<span class="line"><span style="color:#B392F0">  API</span><span style="color:#79B8FF"> --</span><span style="color:#F97583">></span><span style="color:#9ECBFF"> CACHE[</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Cache</span><span style="color:#E1E4E8">)</span><span style="color:#9ECBFF">]</span></span>
+<span class="line"></span></code></pre>
+<p><strong>换成 x-cmd draw</strong>，同一份结构是一个 URL，浏览器、终端、邮件、PDF 全都能渲染：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> curl</span><span style="color:#79B8FF"> -s</span><span style="color:#9ECBFF"> "https://x-cmd.com/draw/arch2?n=cli;cli;The+gh+CLI;r0c0&#x26;n=api;api;The+GitHub+API;r0c1&#x26;e=cli;api;GET+/repos"</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> pr-42.svg</span></span>
+<span class="line"></span></code></pre>
+<p>这个 URL <strong>就是</strong>那张图。它可 diff、可评审，Agent 能从里面读出数据并改掉 —— 不用图像识别，也不用对着截图重画一遍。</p>
+<h2 id="技能里有什么" tabindex="-1">技能里有什么</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>skills/gh-chart/</span></span>
+<span class="line"><span>├── SKILL.md                       路由规则与移交条件</span></span>
+<span class="line"><span>├── references/</span></span>
+<span class="line"><span>│   ├── routing-matrix.md          GitHub 各位置的支持矩阵</span></span>
+<span class="line"><span>│   └── x-cmd-draw-recipes.md      八个 draw 实例</span></span>
+<span class="line"><span>└── examples/</span></span>
+<span class="line"><span>    ├── actions-summary.yml        CI 摘要里的图</span></span>
+<span class="line"><span>    └── pr-comment.yml             回帖到 PR 的图</span></span>
+<span class="line"><span></span></span></code></pre>
+<p><code>skills/gh-chart/</code> 这个目录是自包含的。把它拷到 <code>~/.claude/skills/</code>、<code>.claude/skills/</code> 或 <code>.skills/</code>，里面所有相对路径都照样能用。</p>
+<h2 id="接着读" tabindex="-1">接着读</h2>
+<ul>
+<li><strong><a href="/zh/docs/surfaces/">GitHub 各位置能画什么</a></strong> —— 逐个位置的支持矩阵。</li>
+<li><strong><a href="/zh/docs/routing/">三层路由规则</a></strong> —— 技能怎么决定。</li>
+<li><strong><a href="/zh/docs/mermaid/">Mermaid 在 GitHub 上会掉什么</a></strong> —— GitHub 跑的是哪个版本、5 万字符上限、哪些关键字会报错。</li>
+<li><strong><a href="/zh/docs/draw/">用 x-cmd draw 画数据图与架构图</a></strong> —— URL 语法与实例。</li>
+<li><strong><a href="/zh/docs/actions/">在 GitHub Actions 里生成图表</a></strong> —— 可以直接粘贴的 YAML。</li>
+</ul>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="本页">
+  <div class="outline-panel">
+    <p class="panelhead">本页</p>
+      <a class="item anchor" href="#问题在哪">问题在哪</a>
+      <a class="item anchor" href="#规则">规则</a>
+      <a class="item anchor" href="#眼见为实">眼见为实</a>
+      <a class="item anchor" href="#技能里有什么">技能里有什么</a>
+      <a class="item anchor" href="#接着读">接着读</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/zh/">gh-chart</a> · <a href="/zh/docs/routing/">指南</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Data and architecture charts with x-cmd draw — gh-chart</title>
+<meta name="description" content="The URL grammar of x-cmd draw — chart types, structure diagrams, encoding rules, and when to render locally instead." />
+<link rel="canonical" href="https://gh-chart.github.io/docs/draw/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://gh-chart.github.io/docs/draw/" />
+<meta property="og:title" content="Data and architecture charts with x-cmd draw — gh-chart" />
+<meta property="og:description" content="The URL grammar of x-cmd draw — chart types, structure diagrams, encoding rules, and when to render locally instead." />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="Data and architecture charts with x-cmd draw — gh-chart" />
+<meta name="twitter:description" content="The URL grammar of x-cmd draw — chart types, structure diagrams, encoding rules, and when to render locally instead." />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/docs/draw/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/docs/draw/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/docs/draw/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gh-chart.github.io/docs/draw/#article",
+      "headline": "Data and architecture charts with x-cmd draw",
+      "description": "The URL grammar of x-cmd draw — chart types, structure diagrams, encoding rules, and when to render locally instead.",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "url": "https://gh-chart.github.io/docs/draw/",
+      "author": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://gh-chart.github.io/docs/routing/#docs"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gh-chart.github.io/docs/draw/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gh-chart",
+          "item": "https://gh-chart.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://gh-chart.github.io/docs/routing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and architecture charts with x-cmd draw",
+          "item": "https://gh-chart.github.io/docs/draw/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub charting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/docs/routing/" aria-current="page">Guides</a>
+    <a href="/docs/install/">Skill</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/zh/docs/draw/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></button>
+    <a class="item lvl2" href="/docs/routing/">The three-tier routing rule</a>
+    <a class="item lvl2" href="/docs/surfaces/">Which chart works where on GitHub</a>
+    <a class="item lvl2" href="/docs/text/">Text charts for terminals, commits and CI logs</a>
+    <a class="item lvl2" href="/docs/mermaid/">Mermaid on GitHub: what survives the trip</a>
+    <a class="item lvl2 current" href="/docs/draw/">Data and architecture charts with x-cmd draw</a>
+    <a class="item lvl2" href="/docs/actions/">Generating charts in GitHub Actions</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The skill</span></button>
+    <a class="item lvl2" href="/docs/install/">Install the gh-chart skill</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">Skill repository</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">gh-chart</a> › <a href="/docs/routing/">Guides</a> › Data and architecture charts with x-cmd draw</p>
+  <h1>Data and architecture charts with x-cmd draw</h1>
+<p>x-cmd draw is a renderer that takes the whole chart — data and styling — in a URL, and returns SVG. No account, no API key, no upload. The URL <em>is</em> the chart.</p>
+<p>That single property is why it beats a screenshot: the numbers stay readable, a diff shows a change in the data, and an agent can read the link and edit it without ever recognising an image.</p>
+<h2 id="the-shortest-possible-chart" tabindex="-1">The shortest possible chart</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw?type=pie&#x26;labels=TS,Py,Go&#x26;values=4821,2312,980</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Swap <code>type</code> and you swap the chart. Every data chart takes the same shape.</p>
+<h2 id="the-chart-types" tabindex="-1">The chart types</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Task</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share of a whole</td>
+<td><code>pie</code></td>
+<td><code>type=pie&amp;labels=TS,Py,Go&amp;values=4821,2312,980</code></td>
+</tr>
+<tr>
+<td>Category comparison</td>
+<td><code>bar</code></td>
+<td><code>type=bar&amp;labels=Mon,Tue&amp;values=120,180</code></td>
+</tr>
+<tr>
+<td>Several series</td>
+<td><code>bar</code></td>
+<td><code>type=bar&amp;labels=Mon,Tue&amp;series=a:12,18&amp;series=b:9,10</code></td>
+</tr>
+<tr>
+<td>Ranking, long labels</td>
+<td><code>hbar</code></td>
+<td><code>type=hbar&amp;labels=TS,Py,Go&amp;values=4821,2312,980</code></td>
+</tr>
+<tr>
+<td>Trend over time</td>
+<td><code>line</code> / <code>area</code></td>
+<td><code>type=line&amp;labels=Jan,Feb&amp;series=a:120,180&amp;series=b:80,90</code></td>
+</tr>
+<tr>
+<td>Multi-axis profile</td>
+<td><code>radar</code></td>
+<td><code>type=radar&amp;t=evil&amp;labels=Speed,Stability,Ecosystem&amp;series=a:8,9,7</code></td>
+</tr>
+<tr>
+<td>Score against a maximum</td>
+<td><code>gauge</code></td>
+<td><code>type=gauge&amp;title=Pass rate&amp;value=87&amp;max=100</code></td>
+</tr>
+<tr>
+<td>Relationship between two measures</td>
+<td><code>scatter</code></td>
+<td><code>type=scatter&amp;x=1,2,3&amp;y=4,5,6</code></td>
+</tr>
+<tr>
+<td>Bars and a line together</td>
+<td><code>combo</code></td>
+<td><code>type=combo&amp;labels=Mon,Tue&amp;series=dl:120,180&amp;line=growth:5,8</code></td>
+</tr>
+<tr>
+<td>Flow between things</td>
+<td><code>sankey</code></td>
+<td><code>type=sankey&amp;labels=Ads,Web,Buy&amp;links=Ads&gt;Buy:30;Web&gt;Buy:20</code></td>
+</tr>
+<tr>
+<td>Two series back to back</td>
+<td><code>butterfly</code></td>
+<td><code>type=butterfly&amp;labels=A,B&amp;left=Opened:7,8&amp;right=Closed:5,6</code></td>
+</tr>
+<tr>
+<td>Priority matrix</td>
+<td><code>quadrant</code></td>
+<td><code>type=quadrant&amp;quadrants=Quick win,Strategic,Fill in,Drop</code></td>
+</tr>
+<tr>
+<td>Four-way model</td>
+<td><code>compass</code></td>
+<td><code>type=compass&amp;center=Team&amp;up=Self&amp;right=Others&amp;down=Org&amp;left=Env</code></td>
+</tr>
+<tr>
+<td>Calendar, schedule</td>
+<td><code>calendar</code></td>
+<td><code>type=calendar&amp;layout=month&amp;start=2026-11-02&amp;ev=2026-11-03;meeting;review;14:00</code></td>
+</tr>
+<tr>
+<td>Table, checklist</td>
+<td><code>table</code></td>
+<td><code>type=table&amp;cols=Service,Errors&amp;rows=api:12;worker:9</code></td>
+</tr>
+<tr>
+<td>QR code</td>
+<td><code>qr</code></td>
+<td><code>type=qr&amp;d=https://x-cmd.com</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="the-structure-diagrams" tabindex="-1">The structure diagrams</h2>
+<p>These have their own endpoints, and they take <code>n=</code> (nodes), <code>e=</code> (edges) and <code>b=</code> (boxes).</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Diagram</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System architecture</td>
+<td><code>/draw/arch2</code>, <code>/draw/archmap</code></td>
+</tr>
+<tr>
+<td>Cloud icons</td>
+<td><code>/draw/cloud</code></td>
+</tr>
+<tr>
+<td>UML, data flow, lifecycle, ER, class</td>
+<td><code>/draw/uc</code>, <code>/draw/dataflow</code>, <code>/draw/lifecycle</code>, <code>/draw/erd</code>, <code>/draw/class</code></td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td><code>/draw/seq</code></td>
+</tr>
+<tr>
+<td>Gantt</td>
+<td><code>/draw/gantt</code>, <code>/draw/gantt2</code></td>
+</tr>
+<tr>
+<td>Mind map</td>
+<td><code>/draw/mindmap</code></td>
+</tr>
+<tr>
+<td>Mermaid, rendered as a picture</td>
+<td><code>/draw/mermaid</code></td>
+</tr>
+<tr>
+<td>Code statistics</td>
+<td><code>/draw/tokei</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td><code>/draw/echarts</code></td>
+</tr>
+</tbody>
+</table></div><p>A minimal architecture diagram:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw/arch2?n=web;fe;Web app;Your browser;r0c0&#x26;n=api;be;API;Cloudflare Worker;r0c1&#x26;e=web;api;GET /draw?type=pie</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>The node format is <code>id;icon;label;detail;row;col</code>; the edge format is <code>from;to;label</code>. Labels must not contain <code>;</code> or <code>:</code> — use <code>%0A</code> for a line break.</p>
+<h2 id="rendering-locally" tabindex="-1">Rendering locally</h2>
+<p>The hosted service is convenient and public. When the data cannot be published, render it yourself:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> npm</span><span style="color:#9ECBFF"> i</span><span style="color:#79B8FF"> -g</span><span style="color:#9ECBFF"> @x-cmd/draw</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> draw</span><span style="color:#79B8FF"> --type</span><span style="color:#9ECBFF"> pie</span><span style="color:#79B8FF"> --labels</span><span style="color:#9ECBFF"> A,B</span><span style="color:#79B8FF"> --values</span><span style="color:#9ECBFF"> 3,2</span><span style="color:#79B8FF"> --out</span><span style="color:#9ECBFF"> pie.svg</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> npx</span><span style="color:#9ECBFF"> @x-cmd/draw</span><span style="color:#79B8FF"> --type</span><span style="color:#9ECBFF"> bar</span><span style="color:#79B8FF"> --labels</span><span style="color:#9ECBFF"> Mon,Tue</span><span style="color:#79B8FF"> --values</span><span style="color:#9ECBFF"> 120,180</span><span style="color:#79B8FF"> --out</span><span style="color:#9ECBFF"> bar.svg</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> npx</span><span style="color:#9ECBFF"> @x-cmd/draw</span><span style="color:#9ECBFF"> echarts</span><span style="color:#9ECBFF"> '&#x3C;option json>'</span><span style="color:#79B8FF"> --out</span><span style="color:#9ECBFF"> chart.svg</span></span>
+<span class="line"></span></code></pre>
+<p>The npm CLI accepts the same parameters as the URL. <code>--out x.png</code> writes a PNG instead. Deno users import the library from JSR — <code>deno add jsr:@x-cmd/draw</code> — there is no Deno CLI.</p>
+<p>Self-hosting is a Cloudflare Worker away; <code>scripts/setup.sh</code> in the draw repository deploys it.</p>
+<h2 id="the-encoding-rules" tabindex="-1">The encoding rules</h2>
+<p>Two classes of character, and they behave differently.</p>
+<p><strong>URL-level characters — encode them.</strong> Space, <code>+</code>, <code>&amp;</code>, <code>#</code>, <code>%</code>, <code>&lt;</code>, <code>&gt;</code>. Use the encoding function your environment provides; do not hand-write percent signs, and do not encode twice.</p>
+<p><strong>Draw's structural characters — encoding does not help.</strong> The URL is split <em>after</em> it is decoded, so <code>%2C</code> becomes <code>,</code> and is then read as a separator. When your data contains <code>,</code> <code>;</code> <code>:</code> <code>=</code> <code>/</code> <code>@</code> <code>&gt;</code>:</p>
+<ul>
+<li><strong>List parameters</strong> (<code>labels</code>, <code>series</code>, <code>x</code>, <code>y</code>, <code>mark</code>) — repeat the parameter instead of joining with commas: <code>labels=Q1, 2024&amp;labels=Q2</code>.</li>
+<li><strong>Structure diagrams</strong> (<code>n=</code>, <code>e=</code>, <code>b=</code>) — keep <code>;</code> and <code>:</code> out of the labels; use <code>%0A</code> for a line break.</li>
+<li><strong>Anything complicated</strong> — switch to <code>?d=</code> with a JSON payload. The JSON is encoded once, as a whole.</li>
+</ul>
+<p><code>?d=</code> means two different things: for <code>type=qr</code> it is plain text (not JSON, 1000 characters max); for every other JSON-capable type it is a URL-encoded JSON document.</p>
+<h2 id="delivery" tabindex="-1">Delivery</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Where</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README</td>
+<td><code>[![alt](render URL)](explore URL)</code> — the image links to the explorer, where the reader can hover for numbers and change them</td>
+</tr>
+<tr>
+<td>Explorer link</td>
+<td>same parameters, <code>/draw</code> becomes <code>/draw/explore</code></td>
+</tr>
+<tr>
+<td>Markdown, web page</td>
+<td><code>![alt](render URL)</code></td>
+</tr>
+<tr>
+<td>Email, Slack, PowerPoint, Word</td>
+<td>add <code>format=png&amp;scale=2</code></td>
+</tr>
+<tr>
+<td>Long-lived or private</td>
+<td>render the SVG in CI and commit it</td>
+</tr>
+<tr>
+<td>A link that never changes</td>
+<td>POST a short link — <code>/draw/c/&lt;hash&gt;</code>, content-addressed and immutable</td>
+</tr>
+</tbody>
+</table></div><p><code>v=N</code> pins the renderer version parameter. It does not promise the output stays byte-identical across a deployment.</p>
+<h2 id="two-things-that-go-wrong" tabindex="-1">Two things that go wrong</h2>
+<p><strong>The hosted URL is public.</strong> Do not put passwords, tokens, personal data, internal architecture, or unapproved internal statistics into it. Render locally instead.</p>
+<p><strong>The data does not update itself.</strong> A draw URL freezes the data at render time. If the number changes, the URL has to be regenerated — nothing re-renders in place.</p>
+<h2 id="the-skills-reference" tabindex="-1">The skill's reference</h2>
+<p>The <code>gh-chart</code> skill carries eight worked recipes in <code>references/x-cmd-draw-recipes.md</code> — benchmark scatter, download trend, architecture diagram, coverage table, a release-notes bar chart, a CI summary PNG, a local render for private data, and a short link.</p>
+<ul>
+<li>Explorer: <a href="https://x-cmd.com/draw/explore">https://x-cmd.com/draw/explore</a></li>
+<li>Repository: <a href="https://github.com/x-cmd/draw">https://github.com/x-cmd/draw</a></li>
+<li>The full skill: <a href="https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw">https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw</a></li>
+</ul>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#the-shortest-possible-chart">The shortest possible chart</a>
+      <a class="item anchor" href="#the-chart-types">The chart types</a>
+      <a class="item anchor" href="#the-structure-diagrams">The structure diagrams</a>
+      <a class="item anchor" href="#rendering-locally">Rendering locally</a>
+      <a class="item anchor" href="#the-encoding-rules">The encoding rules</a>
+      <a class="item anchor" href="#delivery">Delivery</a>
+      <a class="item anchor" href="#two-things-that-go-wrong">Two things that go wrong</a>
+      <a class="item anchor" href="#the-skills-reference">The skill's reference</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">gh-chart</a> · <a href="/docs/routing/">Guides</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/zh/docs/draw/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

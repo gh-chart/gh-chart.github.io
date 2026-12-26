@@ -1,0 +1,15 @@
+{
+  "name": "gh-chart-site",
+  "private": true,
+  "type": "module",
+  "description": "gh-chart.github.io — how to chart on GitHub",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "shiki": "^4.5.0"
+  }
+}

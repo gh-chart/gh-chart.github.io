@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Which chart works where on GitHub — gh-chart</title>
+<meta name="description" content="The support matrix — what every GitHub surface renders, what it silently drops, and what to use instead." />
+<link rel="canonical" href="https://gh-chart.github.io/docs/surfaces/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://gh-chart.github.io/docs/surfaces/" />
+<meta property="og:title" content="Which chart works where on GitHub — gh-chart" />
+<meta property="og:description" content="The support matrix — what every GitHub surface renders, what it silently drops, and what to use instead." />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="Which chart works where on GitHub — gh-chart" />
+<meta name="twitter:description" content="The support matrix — what every GitHub surface renders, what it silently drops, and what to use instead." />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/docs/surfaces/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/docs/surfaces/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/docs/surfaces/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gh-chart.github.io/docs/surfaces/#article",
+      "headline": "Which chart works where on GitHub",
+      "description": "The support matrix — what every GitHub surface renders, what it silently drops, and what to use instead.",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "url": "https://gh-chart.github.io/docs/surfaces/",
+      "author": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://gh-chart.github.io/docs/routing/#docs"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gh-chart.github.io/docs/surfaces/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gh-chart",
+          "item": "https://gh-chart.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://gh-chart.github.io/docs/routing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Which chart works where on GitHub",
+          "item": "https://gh-chart.github.io/docs/surfaces/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub charting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/docs/routing/" aria-current="page">Guides</a>
+    <a href="/docs/install/">Skill</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/zh/docs/surfaces/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></button>
+    <a class="item lvl2" href="/docs/routing/">The three-tier routing rule</a>
+    <a class="item lvl2 current" href="/docs/surfaces/">Which chart works where on GitHub</a>
+    <a class="item lvl2" href="/docs/text/">Text charts for terminals, commits and CI logs</a>
+    <a class="item lvl2" href="/docs/mermaid/">Mermaid on GitHub: what survives the trip</a>
+    <a class="item lvl2" href="/docs/draw/">Data and architecture charts with x-cmd draw</a>
+    <a class="item lvl2" href="/docs/actions/">Generating charts in GitHub Actions</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The skill</span></button>
+    <a class="item lvl2" href="/docs/install/">Install the gh-chart skill</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">Skill repository</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">gh-chart</a> › <a href="/docs/routing/">Guides</a> › Which chart works where on GitHub</p>
+  <h1>Which chart works where on GitHub</h1>
+<p>GitHub is a dozen rendering environments wearing one logo. This is what each one actually does.</p>
+<h2 id="the-matrix" tabindex="-1">The matrix</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Surface</th>
+<th>Mermaid block</th>
+<th><code>&lt;img&gt;</code> / markdown image</th>
+<th>Unicode text</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README.md, <code>docs/</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>The best surface. Relative paths work on the default branch.</td>
+</tr>
+<tr>
+<td>Wiki page</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Same renderer as the README.</td>
+</tr>
+<tr>
+<td>Issue body / comment</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Relative paths do <strong>not</strong> work — use an absolute URL.</td>
+</tr>
+<tr>
+<td>Pull request description</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Same as an issue.</td>
+</tr>
+<tr>
+<td>PR review comment</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Rendered in the web UI only; the <code>gh</code> CLI shows the source.</td>
+</tr>
+<tr>
+<td>Discussion post / comment</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Same renderer as an issue.</td>
+</tr>
+<tr>
+<td>Release notes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>Written as Markdown, rendered as Markdown.</td>
+</tr>
+<tr>
+<td><strong>Commit message</strong></td>
+<td><strong>no</strong></td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>A fenced block is shown verbatim, as source.</td>
+</tr>
+<tr>
+<td><strong>Actions job summary</strong></td>
+<td><strong>no</strong></td>
+<td>yes, absolute URL only</td>
+<td><strong>yes</strong></td>
+<td>Relative paths do not resolve; use an absolute URL and prefer PNG.</td>
+</tr>
+<tr>
+<td><strong>Actions log line</strong></td>
+<td><strong>no</strong></td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>Plain text, monospace, 80 columns is the safe width.</td>
+</tr>
+<tr>
+<td><strong><code>gh</code> CLI output</strong></td>
+<td><strong>no</strong></td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>You are reading text.</td>
+</tr>
+<tr>
+<td>Plain-text email, Slack without unfurl</td>
+<td><strong>no</strong></td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>Terminal rules apply.</td>
+</tr>
+<tr>
+<td>Gist</td>
+<td><strong>unreliable</strong></td>
+<td>yes</td>
+<td>yes</td>
+<td>Gists do not carry the Mermaid renderer. Use an image or text.</td>
+</tr>
+</tbody>
+</table></div><h2 id="the-three-rules-that-follow-from-it" tabindex="-1">The three rules that follow from it</h2>
+<p><strong>A fenced <code>mermaid</code> block in a commit message is a code block.</strong> It is not a picture, and it will never be one. If a commit message needs a diagram, the diagram is a text chart — a few lines of box drawing, under 80 columns.</p>
+<p><strong>Images in issues and PR comments need absolute URLs.</strong> A relative path like <code>![chart](./chart.svg)</code> resolves against the repository's default branch in a README, and against nothing in an issue comment. Point at <code>raw.githubusercontent.com</code> or at a hosted chart URL instead.</p>
+<p><strong>The job summary is Markdown with the Mermaid renderer missing.</strong> It takes HTML, tables, links and images from absolute URLs. It does not take a <code>mermaid</code> block. If the summary needs a chart, generate a PNG and link it, or print a text chart inline — the summary renders monospace text fine.</p>
+<h2 id="images-which-format" tabindex="-1">Images: which format</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Format</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG from a draw URL</td>
+<td>READMEs, docs, issues, PRs — the crispest, and the data is still readable from the URL.</td>
+</tr>
+<tr>
+<td>PNG (<code>format=png&amp;scale=2</code>)</td>
+<td>The job summary, email, Slack, PowerPoint, Word — anywhere SVG is not guaranteed.</td>
+</tr>
+<tr>
+<td>Committed SVG in the repository</td>
+<td>Long-lived charts, or charts of data you cannot publish. Relative paths work in the README only.</td>
+</tr>
+</tbody>
+</table></div><h2 id="why-hosted-draw-urls-are-safe-to-commit" tabindex="-1">Why hosted draw URLs are safe to commit</h2>
+<p>A draw URL is not a picture of a chart — it <em>is</em> the chart, in text. The data and the styling are in the query string, so:</p>
+<ul>
+<li>a diff shows the change in the data, not a change in pixels;</li>
+<li>an agent can read the numbers out of the link and edit them, with no image recognition;</li>
+<li>a reviewer can click through to the explorer and change one number and copy the new URL.</li>
+</ul>
+<p>That is the difference between a chart and a screenshot of a chart, and it is the reason to prefer a URL over an uploaded PNG even where PNG would render fine.</p>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#the-matrix">The matrix</a>
+      <a class="item anchor" href="#the-three-rules-that-follow-from-it">The three rules that follow from it</a>
+      <a class="item anchor" href="#images-which-format">Images: which format</a>
+      <a class="item anchor" href="#why-hosted-draw-urls-are-safe-to-commit">Why hosted draw URLs are safe to commit</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">gh-chart</a> · <a href="/docs/routing/">Guides</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/zh/docs/surfaces/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

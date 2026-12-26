@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Generating charts in GitHub Actions — gh-chart</title>
+<meta name="description" content="Drop-in YAML — a chart in the job summary, a chart in a PR comment, and a text chart when the summary cannot render an image." />
+<link rel="canonical" href="https://gh-chart.github.io/docs/actions/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://gh-chart.github.io/docs/actions/" />
+<meta property="og:title" content="Generating charts in GitHub Actions — gh-chart" />
+<meta property="og:description" content="Drop-in YAML — a chart in the job summary, a chart in a PR comment, and a text chart when the summary cannot render an image." />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="Generating charts in GitHub Actions — gh-chart" />
+<meta name="twitter:description" content="Drop-in YAML — a chart in the job summary, a chart in a PR comment, and a text chart when the summary cannot render an image." />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/docs/actions/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/docs/actions/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/docs/actions/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gh-chart.github.io/docs/actions/#article",
+      "headline": "Generating charts in GitHub Actions",
+      "description": "Drop-in YAML — a chart in the job summary, a chart in a PR comment, and a text chart when the summary cannot render an image.",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "url": "https://gh-chart.github.io/docs/actions/",
+      "author": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://gh-chart.github.io/docs/routing/#docs"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gh-chart.github.io/docs/actions/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gh-chart",
+          "item": "https://gh-chart.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://gh-chart.github.io/docs/routing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Generating charts in GitHub Actions",
+          "item": "https://gh-chart.github.io/docs/actions/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub charting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/docs/routing/" aria-current="page">Guides</a>
+    <a href="/docs/install/">Skill</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/zh/docs/actions/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></button>
+    <a class="item lvl2" href="/docs/routing/">The three-tier routing rule</a>
+    <a class="item lvl2" href="/docs/surfaces/">Which chart works where on GitHub</a>
+    <a class="item lvl2" href="/docs/text/">Text charts for terminals, commits and CI logs</a>
+    <a class="item lvl2" href="/docs/mermaid/">Mermaid on GitHub: what survives the trip</a>
+    <a class="item lvl2" href="/docs/draw/">Data and architecture charts with x-cmd draw</a>
+    <a class="item lvl2 current" href="/docs/actions/">Generating charts in GitHub Actions</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The skill</span></button>
+    <a class="item lvl2" href="/docs/install/">Install the gh-chart skill</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">Skill repository</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">gh-chart</a> › <a href="/docs/routing/">Guides</a> › Generating charts in GitHub Actions</p>
+  <h1>Generating charts in GitHub Actions</h1>
+<p>Three shapes, all copy-paste ready. Pick by what the reader will look at.</p>
+<h2 id="what-the-job-summary-can-and-cannot-do" tabindex="-1">What the job summary can and cannot do</h2>
+<p><code>$GITHUB_STEP_SUMMARY</code> is a Markdown file. It takes HTML, tables, links, fenced code blocks and images <strong>from absolute URLs</strong>.</p>
+<p>It does <strong>not</strong> take a <code>mermaid</code> block — there is no Mermaid renderer in the summary. And a relative path like <code>![chart](./chart.svg)</code> does not resolve, because the summary is not served from your repository.</p>
+<p>So there are exactly three ways to put a chart in a job summary:</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Approach</th>
+<th>How</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text chart</strong></td>
+<td>append a fenced code block of characters</td>
+<td>Monospace only, but it always works and it needs no upload.</td>
+</tr>
+<tr>
+<td><strong>Hosted image</strong></td>
+<td>append <code>![alt](https://x-cmd.com/draw?type=…)</code></td>
+<td>The URL is public, and the data is frozen at render time.</td>
+</tr>
+<tr>
+<td><strong>Committed SVG</strong></td>
+<td>render the SVG in the job, commit or upload it, link the raw URL</td>
+<td>The most work, the most control, and the only option for private data.</td>
+</tr>
+</tbody>
+</table></div><h2 id="recipe-a-a-text-chart-in-the-summary" tabindex="-1">Recipe A — a text chart in the summary</h2>
+<p>Always works, needs nothing, and the numbers travel with the picture.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bench</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">push</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  bench</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@v4</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">cargo bench --bench parse -- --quiet</span></span>
+<span class="line"><span style="color:#85E89D">        id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bench</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Chart the summary</span></span>
+<span class="line"><span style="color:#85E89D">        shell</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bash</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          {</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "### Benchmark"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo '```text'</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "bench  crate        time"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "────  ────────────  ────────"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "base  parser           412ms"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "base  lexer            128ms"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "tweak parser           388ms   -5.8%"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "tweak lexer            121ms   -5.5%"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo '```'</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "▁▂▃▅▆▇█  parser over 8 runs (ms): 380 388 395 401 405 409 412 430"</span></span>
+<span class="line"><span style="color:#9ECBFF">          } >> "$GITHUB_STEP_SUMMARY"</span></span>
+<span class="line"></span></code></pre>
+<h2 id="recipe-b-a-real-chart-hosted" tabindex="-1">Recipe B — a real chart, hosted</h2>
+<p>Render the data into a draw URL and let the summary show the picture. Nothing is uploaded; the URL holds the data.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">coverage</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">push</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  coverage</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@v4</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">taiki-e/install-action@cargo</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">cargo install cargo-tokei</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Render the chart</span></span>
+<span class="line"><span style="color:#85E89D">        shell</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bash</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          stats=$(tokei --output json .)</span></span>
+<span class="line"><span style="color:#9ECBFF">          url=$(node -e '</span></span>
+<span class="line"><span style="color:#9ECBFF">            const s = JSON.parse(process.argv[1]);</span></span>
+<span class="line"><span style="color:#9ECBFF">            const rows = Object.entries(s).slice(0, 8)</span></span>
+<span class="line"><span style="color:#9ECBFF">              .map(([k, v]) => `${k.replace(/,/g, " ")}:${v.code}`).join(";");</span></span>
+<span class="line"><span style="color:#9ECBFF">            console.log("https://x-cmd.com/draw?type=hbar&#x26;cols=crate&#x26;rows=" + encodeURIComponent(rows));</span></span>
+<span class="line"><span style="color:#9ECBFF">          ' "$stats")</span></span>
+<span class="line"><span style="color:#9ECBFF">          {</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "### Code size by crate"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "![Code size by crate]($url)"</span></span>
+<span class="line"><span style="color:#9ECBFF">          } >> "$GITHUB_STEP_SUMMARY"</span></span>
+<span class="line"></span></code></pre>
+<h2 id="recipe-c-the-chart-as-an-artifact" tabindex="-1">Recipe C — the chart as an artifact</h2>
+<p>For private data, or when you want the SVG in the repository history. The CLI writes a file; the summary links the raw URL.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">private-report</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">push</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">permissions</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  contents</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">write</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  report</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@v4</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Render locally</span></span>
+<span class="line"><span style="color:#85E89D">        shell</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bash</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          npx @x-cmd/draw --type bar \</span></span>
+<span class="line"><span style="color:#9ECBFF">            --labels Mon,Tue,Wed \</span></span>
+<span class="line"><span style="color:#9ECBFF">            --values 120,180,90 \</span></span>
+<span class="line"><span style="color:#9ECBFF">            --out reports/throughput.svg</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Commit the SVG</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          git config user.name  "github-actions[bot]"</span></span>
+<span class="line"><span style="color:#9ECBFF">          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"</span></span>
+<span class="line"><span style="color:#9ECBFF">          git add reports/throughput.svg</span></span>
+<span class="line"><span style="color:#9ECBFF">          git commit -m "chore: refresh throughput chart" || exit 0</span></span>
+<span class="line"><span style="color:#9ECBFF">          git push</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Link it</span></span>
+<span class="line"><span style="color:#85E89D">        shell</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bash</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          raw="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reports/throughput.svg"</span></span>
+<span class="line"><span style="color:#9ECBFF">          {</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "### Throughput"</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo</span></span>
+<span class="line"><span style="color:#9ECBFF">            echo "![Throughput]($raw)"</span></span>
+<span class="line"><span style="color:#9ECBFF">          } >> "$GITHUB_STEP_SUMMARY"</span></span>
+<span class="line"></span></code></pre>
+<h2 id="a-chart-in-a-pr-comment" tabindex="-1">A chart in a PR comment</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">pr-chart</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">pull_request</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  chart</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@v4</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Comment on the PR</span></span>
+<span class="line"><span style="color:#85E89D">        env</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">          GH_TOKEN</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">${{ secrets.GITHUB_TOKEN }}</span></span>
+<span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">          url="https://x-cmd.com/draw?type=hbar&#x26;labels=core,cli,docs&#x26;values=10192,2044,3180"</span></span>
+<span class="line"><span style="color:#9ECBFF">          body=$(printf '### Size by module\n\n![Size by module](%s)\n' "$url")</span></span>
+<span class="line"><span style="color:#9ECBFF">          gh pr comment "$PR_NUMBER" --body "$body"</span></span>
+<span class="line"></span></code></pre>
+<h2 id="the-rules-that-keep-a-ci-chart-honest" tabindex="-1">The rules that keep a CI chart honest</h2>
+<ul>
+<li><strong>The number in the chart is the number you measured.</strong> If the benchmark did not run, there is no chart.</li>
+<li><strong>One chart, one question.</strong> A bar chart that mixes seconds and megabytes is a chart of nothing.</li>
+<li><strong>Regenerate, do not reuse.</strong> A committed SVG is a snapshot with a date on it. Committing it on every run is what keeps it true.</li>
+<li><strong>Do not put secrets in a hosted URL.</strong> The URL is public. Use the local render and a committed file.</li>
+</ul>
+<h2 id="next" tabindex="-1">Next</h2>
+<p>The full skill ships these as copy-paste files in <code>skills/gh-chart/examples/</code>:</p>
+<ul>
+<li><a href="https://github.com/gh-chart/gh-chart/tree/main/skills/gh-chart/examples">https://github.com/gh-chart/gh-chart/tree/main/skills/gh-chart/examples</a></li>
+</ul>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#what-the-job-summary-can-and-cannot-do">What the job summary can and cannot do</a>
+      <a class="item anchor" href="#recipe-a-a-text-chart-in-the-summary">Recipe A — a text chart in the summary</a>
+      <a class="item anchor" href="#recipe-b-a-real-chart-hosted">Recipe B — a real chart, hosted</a>
+      <a class="item anchor" href="#recipe-c-the-chart-as-an-artifact">Recipe C — the chart as an artifact</a>
+      <a class="item anchor" href="#a-chart-in-a-pr-comment">A chart in a PR comment</a>
+      <a class="item anchor" href="#the-rules-that-keep-a-ci-chart-honest">The rules that keep a CI chart honest</a>
+      <a class="item anchor" href="#next">Next</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">gh-chart</a> · <a href="/docs/routing/">Guides</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/zh/docs/actions/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

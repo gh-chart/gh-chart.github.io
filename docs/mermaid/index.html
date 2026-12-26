@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mermaid on GitHub: what survives the trip — gh-chart</title>
+<meta name="description" content="The Mermaid version GitHub runs, the 50,000-character cap, the keywords that fail, and the configuration GitHub will not let you change." />
+<link rel="canonical" href="https://gh-chart.github.io/docs/mermaid/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="gh-chart" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gh-chart" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://gh-chart.github.io/docs/mermaid/" />
+<meta property="og:title" content="Mermaid on GitHub: what survives the trip — gh-chart" />
+<meta property="og:description" content="The Mermaid version GitHub runs, the 50,000-character cap, the keywords that fail, and the configuration GitHub will not let you change." />
+<meta property="og:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="gh-chart — how to chart on GitHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gh-chart.github.io/assets/og.png" />
+<meta name="twitter:title" content="Mermaid on GitHub: what survives the trip — gh-chart" />
+<meta name="twitter:description" content="The Mermaid version GitHub runs, the 50,000-character cap, the keywords that fail, and the configuration GitHub will not let you change." />
+
+<link rel="icon" href="https://gh-chart.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gh-chart.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://gh-chart.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://gh-chart.github.io/docs/mermaid/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://gh-chart.github.io/zh/docs/mermaid/" />
+<link rel="alternate" hreflang="x-default" href="https://gh-chart.github.io/docs/mermaid/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gh-chart.github.io/#app",
+      "name": "gh-chart",
+      "url": "https://gh-chart.github.io/"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gh-chart.github.io/docs/mermaid/#article",
+      "headline": "Mermaid on GitHub: what survives the trip",
+      "description": "The Mermaid version GitHub runs, the 50,000-character cap, the keywords that fail, and the configuration GitHub will not let you change.",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "url": "https://gh-chart.github.io/docs/mermaid/",
+      "author": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://gh-chart.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://gh-chart.github.io/docs/routing/#docs"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gh-chart.github.io/docs/mermaid/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gh-chart",
+          "item": "https://gh-chart.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://gh-chart.github.io/docs/routing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mermaid on GitHub: what survives the trip",
+          "item": "https://gh-chart.github.io/docs/mermaid/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2f6feb" />
+      <rect x="5.5" y="12" width="3" height="6" rx="1" fill="#dbeafe" />
+      <rect x="10.5" y="8.5" width="3" height="9.5" rx="1" fill="#dbeafe" />
+      <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill="#dbeafe" />
+    </svg>
+    <span>gh-chart</span>
+    <span class="slash">/</span>
+    <span class="product">GitHub charting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/docs/routing/" aria-current="page">Guides</a>
+    <a href="/docs/install/">Skill</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gh-chart/gh-chart" title="GitHub — https://github.com/gh-chart/gh-chart" aria-label="GitHub — gh-chart repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://gh-chart.github.io/zh/docs/mermaid/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></button>
+    <a class="item lvl2" href="/docs/routing/">The three-tier routing rule</a>
+    <a class="item lvl2" href="/docs/surfaces/">Which chart works where on GitHub</a>
+    <a class="item lvl2" href="/docs/text/">Text charts for terminals, commits and CI logs</a>
+    <a class="item lvl2 current" href="/docs/mermaid/">Mermaid on GitHub: what survives the trip</a>
+    <a class="item lvl2" href="/docs/draw/">Data and architecture charts with x-cmd draw</a>
+    <a class="item lvl2" href="/docs/actions/">Generating charts in GitHub Actions</a>
+    <button class="item group" data-group="skill" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The skill</span></button>
+    <a class="item lvl2" href="/docs/install/">Install the gh-chart skill</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/gh-chart/gh-chart" target="_blank" rel="noopener">Skill repository</a>
+    <a class="item lvl1 ext" href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">mermaid-cookbook</a>
+    <a class="item lvl1 ext" href="https://x-cmd.com/draw" target="_blank" rel="noopener">x-cmd draw</a>
+  </nav>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">gh-chart</a> › <a href="/docs/routing/">Guides</a> › Mermaid on GitHub: what survives the trip</p>
+  <h1>Mermaid on GitHub: what survives the trip</h1>
+<p>Mermaid is the right default for logic diagrams on GitHub. It renders in the browser, the source sits in the diff, and the theme follows GitHub's colour mode. But GitHub runs its own locked-down copy of Mermaid, and knowing its edges saves a lot of debugging.</p>
+<p>These were measured against GitHub itself in December 2026, not read off a documentation page.</p>
+<h2 id="the-version-github-runs" tabindex="-1">The version GitHub runs</h2>
+<p><strong>12.3.0.</strong> Mermaid prints it on its own error card.</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>Syntax error in text</span></span>
+<span class="line"><span>mermaid version 12.3.0</span></span>
+<span class="line"><span>No diagram type detected matching given configuration for text: notadiagram</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Check it yourself on any repository — put this in a comment and read the version off the diagram:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>```mermaid</span></span>
+<span class="line"><span>info</span></span>
+<span class="line"><span>```</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>npm's <code>latest</code> is 13.0.0. GitHub is three months behind it. <strong>A diagram that renders on your machine can fail on GitHub</strong> if you used a keyword that arrived in 13.</p>
+<h2 id="the-keywords-that-fail" tabindex="-1">The keywords that fail</h2>
+<p>These arrived in Mermaid 13 and are not in GitHub's 12.3.0. Use one and you get the error card, not a diagram:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>zenuml</span></span>
+<span class="line"><span>json</span></span>
+<span class="line"><span>yaml</span></span>
+<span class="line"><span>c4-beta</span></span>
+<span class="line"><span></span></span></code></pre>
+<h2 id="the-size-cap" tabindex="-1">The size cap</h2>
+<p><strong>50,000 characters.</strong> Past that GitHub does not render the diagram at all — it shows a placeholder reading &quot;Maximum text size in diagram exceeded&quot;. The cap is not configurable, and you cannot raise it with an init directive.</p>
+<h2 id="the-configuration-is-locked" tabindex="-1">The configuration is locked</h2>
+<p>GitHub initialises Mermaid like this:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>startOnLoad: false</span></span>
+<span class="line"><span>securityLevel: antiscript</span></span>
+<span class="line"><span>secure: [secure, securityLevel, startOnLoad, maxTextSize]</span></span>
+<span class="line"><span>theme: dark | default</span></span>
+<span class="line"><span></span></span></code></pre>
+<p><code>secure</code> is Mermaid's own list of settings a user may not override. An init directive can change the <strong>theme</strong>:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>```mermaid</span></span>
+<span class="line"><span>%%{init: {"theme":"forest"}}%%</span></span>
+<span class="line"><span>flowchart LR</span></span>
+<span class="line"><span>  A --> B</span></span>
+<span class="line"><span>```</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>But it <strong>cannot</strong> change <code>securityLevel</code>, <code>startOnLoad</code> or <code>maxTextSize</code>. GitHub ignores those, silently.</p>
+<h2 id="the-layout-is-githubs-not-yours" tabindex="-1">The layout is GitHub's, not yours</h2>
+<p>Mermaid 12 made <strong>ELK</strong> the default layout engine for flowcharts, state, class, ER and requirement diagrams. You cannot pin it on GitHub. A diagram written for v11 re-lays out when GitHub upgrades, and your local 12.4.1 or 13.0.0 may lay the same source out differently.</p>
+<p>If the exact arrangement matters — a diagram whose whole point is the reading order — render the SVG yourself and commit it. Or use <a href="/docs/draw/">x-cmd draw</a>, where the layout is deterministic.</p>
+<h2 id="the-svg-is-sanitised-again" tabindex="-1">The SVG is sanitised again</h2>
+<p>GitHub takes the SVG Mermaid produced and runs it through DOMPurify with a fixed list of allowed elements. <code>svg</code>, <code>g</code>, <code>path</code>, <code>rect</code>, <code>text</code>, <code>tspan</code>, <code>foreignObject</code> and <code>a</code> all survive. Scripts, event handlers and anything outside the list do not.</p>
+<p>The practical consequence: <strong>a <code>click</code> handler does not survive.</strong> GitHub's render frame intercepts clicks on <code>a</code> and <code>svg</code> elements and follows <code>href</code> / <code>xlink:href</code> — that is the whole of what interactivity you get. A link works; behaviour does not.</p>
+<h2 id="nothing-is-fetched-from-outside" tabindex="-1">Nothing is fetched from outside</h2>
+<p>The render frame does not pull fonts, icon packs or images. A diagram that needs a specific typeface, a logo or an external image will not get it.</p>
+<h2 id="the-error-message-points-at-the-wrong-line" tabindex="-1">The error message points at the wrong line</h2>
+<p>The line number in a parse error is where the parser choked, not where you broke it. Mermaid's structured error carries <code>hash.loc.first_line</code>, which is the accurate one — but on GitHub you only see the message. Read the caret and work backwards.</p>
+<h2 id="the-rules-that-survive-all-of-this" tabindex="-1">The rules that survive all of this</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>rule</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>keep the source under 50,000 characters</td>
+<td>past that there is no diagram</td>
+</tr>
+<tr>
+<td>stick to the 37 types Mermaid 12 has</td>
+<td>anything newer is &quot;No diagram type detected&quot;</td>
+</tr>
+<tr>
+<td>use the <code>-beta</code> spellings — <code>sankey-beta</code>, <code>xychart-beta</code>, <code>radar-beta</code>, <code>block-beta</code>, <code>packet-beta</code></td>
+<td>the detectors match them</td>
+</tr>
+<tr>
+<td>do not depend on a specific layout</td>
+<td>ELK decides where the nodes go</td>
+</tr>
+<tr>
+<td>do not depend on interactivity</td>
+<td>a link works, behaviour does not</td>
+</tr>
+<tr>
+<td>do not depend on a custom font or an icon pack</td>
+<td>nothing is fetched from outside the frame</td>
+</tr>
+</tbody>
+</table></div><h2 id="the-37-types-by-what-they-are-for" tabindex="-1">The 37 types, by what they are for</h2>
+<p><strong>Data and comparison</strong> — <code>pie</code>, <code>xychart</code>, <code>radar-beta</code>, <code>quadrantChart</code>, <code>treemap</code>, <code>venn-beta</code>, <code>ishikawa</code></p>
+<p><strong>Relation and dependency</strong> — <code>erDiagram</code>, <code>classDiagram</code>, <code>requirementDiagram</code>, <code>sankey-beta</code>, <code>gitGraph</code>, <code>info</code>, <code>treeView-beta</code>, <code>railroad-beta</code>, <code>railroad-ebnf-beta</code>, <code>railroad-abnf-beta</code>, <code>railroad-peg-beta</code></p>
+<p><strong>Flow and structure</strong> — <code>graph</code> (flowchart), <code>flowchart-elk</code>, <code>sequenceDiagram</code>, <code>stateDiagram</code>, <code>C4Context</code>, <code>architecture-beta</code>, <code>block-beta</code>, <code>packet-beta</code>, <code>usecase</code>, <code>swimlane</code>, <code>agentflow</code>, <code>eventmodeling</code>, <code>kanban</code></p>
+<p><strong>Time and rhythm</strong> — <code>gantt</code>, <code>timeline</code>, <code>journey</code></p>
+<p><strong>Thinking and framing</strong> — <code>mindmap</code>, <code>wardley</code>, <code>cynefin</code></p>
+<h2 id="writing-one-that-parses" tabindex="-1">Writing one that parses</h2>
+<p>The hard part is rarely the diagram type; it is the syntax that survives the trip. <code>mermaid-cookbook</code> exists for exactly that — a gallery of diagrams known to render, plus the gotchas that turn into error cards.</p>
+<ul>
+<li>Gallery: <a href="https://x-cmd.com/mermaid/gallery">https://x-cmd.com/mermaid/gallery</a></li>
+<li>Repository: <a href="https://github.com/mermaid-cookbook/mermaid-cookbook">https://github.com/mermaid-cookbook/mermaid-cookbook</a></li>
+</ul>
+<h2 id="when-mermaid-is-not-enough" tabindex="-1">When Mermaid is not enough</h2>
+<ul>
+<li><strong>Ten points or more in a series.</strong> Mermaid's chart types are thin. Use <a href="/docs/draw/">x-cmd draw</a>.</li>
+<li><strong>A dense architecture diagram.</strong> <code>/draw/arch2</code> handles clusters, icons and crossing links.</li>
+<li><strong>The same diagram has to work in a terminal or an email.</strong> Mermaid is browser-only.</li>
+<li><strong>The exact layout matters.</strong> You cannot pin ELK on GitHub; render the SVG and commit it.</li>
+<li><strong>The data is sensitive.</strong> A hosted draw URL is a public URL; render locally instead.</li>
+</ul>
+
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#the-version-github-runs">The version GitHub runs</a>
+      <a class="item anchor" href="#the-keywords-that-fail">The keywords that fail</a>
+      <a class="item anchor" href="#the-size-cap">The size cap</a>
+      <a class="item anchor" href="#the-configuration-is-locked">The configuration is locked</a>
+      <a class="item anchor" href="#the-layout-is-githubs-not-yours">The layout is GitHub's, not yours</a>
+      <a class="item anchor" href="#the-svg-is-sanitised-again">The SVG is sanitised again</a>
+      <a class="item anchor" href="#nothing-is-fetched-from-outside">Nothing is fetched from outside</a>
+      <a class="item anchor" href="#the-error-message-points-at-the-wrong-line">The error message points at the wrong line</a>
+      <a class="item anchor" href="#the-rules-that-survive-all-of-this">The rules that survive all of this</a>
+      <a class="item anchor" href="#the-37-types-by-what-they-are-for">The 37 types, by what they are for</a>
+      <a class="item anchor" href="#writing-one-that-parses">Writing one that parses</a>
+      <a class="item anchor" href="#when-mermaid-is-not-enough">When Mermaid is not enough</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">gh-chart</a> · <a href="/docs/routing/">Guides</a> · <a href="https://github.com/gh-chart/gh-chart" rel="noopener">GitHub</a> · MIT License · © 2026 gh-chart contributors · <a href="https://gh-chart.github.io/zh/docs/mermaid/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'ghchart-navw', OFF_KEY = 'ghchart-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'ghchart-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current page stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liners
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages
+  var SCROLL_KEY = 'ghchart-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>
