@@ -12,7 +12,7 @@ x-cmd draw 是一个渲染器：整张图 —— 数据和样式 —— 写进 U
 ## 最短的一张图
 
 ```text
-https://x-cmd.com/draw?type=pie&labels=TS,Py,Go&values=4821,2312,980
+https://www.x-cmd.com/draw?type=pie&labels=TS,Py,Go&values=4821,2312,980
 ```
 
 换 `type` 就是换图。数据图的结构都是同一个样。
@@ -57,10 +57,10 @@ https://x-cmd.com/draw?type=pie&labels=TS,Py,Go&values=4821,2312,980
 一张最小的架构图：
 
 ```text
-https://x-cmd.com/draw/arch2?n=web;fe;Web app;Your browser;r0c0&n=api;be;API;Cloudflare Worker;r0c1&e=web;api;GET /draw?type=pie
+https://www.x-cmd.com/draw/arch2?n=web;fe;Web+app;Your+browser;r0c0&n=api;be;API;Cloudflare+Worker;r0c1&e=web;api;GET+/draw?type=pie
 ```
 
-节点格式是 `id;图标;标签;说明;行;列`，连线格式是 `from;to;标签`。标签里不能出现 `;` 和 `:`；换行用 `%0A`。
+节点格式是 `id;类型;标签;说明;位置`，连线格式是 `from;to;标签`。类型只能是 `ext` `fe` `be` `db` `cloud` `sec` `bus` `svc` 之一 —— 写错类型会得到 400，而不是一个长得不对的图标。标签里不能出现 `;` 和 `:`；换行用 `%0A`。
 
 ## 本地渲染
 
@@ -100,7 +100,9 @@ npm 版 CLI 的参数和 URL 完全一致。`--out x.png` 出 PNG。Deno 用户�
 | Markdown、网页 | `![alt](渲染 URL)` |
 | 邮件、Slack、PPT、Word | 加 `format=png&scale=2` |
 | 长期有效或私密 | 在 CI 里渲染 SVG 并提交 |
-| 永不变的链接 | POST 一个短链 —— `/draw/c/<hash>`，内容寻址、不可变 |
+| 永不变的链接 | POST 一个短链 —— `/draw/c/<hash>`，内容寻址、不可变（实测时这个接口不可用，用之前先探一次） |
+
+裸域 `https://x-cmd.com/draw` 会跳到 `https://www.x-cmd.com/draw`；嵌图片时用带 `www` 的那个，省掉一跳。
 
 `v=N` 固定渲染器版本参数，但它不承诺部署演进之后输出还一模一样。
 
@@ -114,6 +116,6 @@ npm 版 CLI 的参数和 URL 完全一致。`--out x.png` 出 PNG。Deno 用户�
 
 `gh-chart` 技能在 `references/x-cmd-draw-recipes.md` 里带了八个实例：benchmark 散点、下载趋势、架构图、覆盖率表、Release Notes 条形图、CI 摘要 PNG、私密数据的本地渲染，以及短链。
 
-- 编辑器：<https://x-cmd.com/draw/explore>
+- 编辑器：<https://www.x-cmd.com/draw/explore>
 - 仓库：<https://github.com/x-cmd/draw>
 - 完整技能：<https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw>

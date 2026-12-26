@@ -73,7 +73,7 @@ flowchart LR
 **With x-cmd draw**, the same structure is one URL that renders everywhere — browser, terminal, email, PDF:
 
 ```console
-$ curl -s "https://x-cmd.com/draw/arch2?n=cli;cli;The+gh+CLI;r0c0&n=api;api;The+GitHub+API;r0c1&e=cli;api;GET+/repos" -o pr-42.svg
+$ curl -s "https://www.x-cmd.com/draw/arch2?n=cli;fe;The+gh+CLI;Your+terminal;r0c0&n=api;be;The+GitHub+API;Cloudflare+Worker;r0c1&e=cli;api;GET+/repos" -o pr-42.svg
 ```
 
 The URL *is* the diagram. It is diffable, reviewable, and an agent can read the data out of it and change it — no image recognition, no re-rendering from a screenshot.

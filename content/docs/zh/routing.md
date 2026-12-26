@@ -48,7 +48,7 @@ order: 1
 
 **移交 `x-cmd draw`**：当答案是数据图、稠密架构图，或者任何需要离开浏览器还活着的图。draw 把数据和样式写进 URL，返回 SVG —— 不要账号、不要 API key、不要上传。
 
-- 编辑器：<https://x-cmd.com/draw/explore>
+- 编辑器：<https://www.x-cmd.com/draw/explore>
 - 仓库：<https://github.com/x-cmd/draw>
 
 ## 两个最省时间的习惯

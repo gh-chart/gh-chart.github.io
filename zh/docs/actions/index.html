@@ -176,7 +176,7 @@
 </tr>
 <tr>
 <td><strong>托管图片</strong></td>
-<td>追加 <code>![alt](https://x-cmd.com/draw?type=…)</code></td>
+<td>追加 <code>![alt](https://www.x-cmd.com/draw?type=…)</code></td>
 <td>URL 公开，数据冻结在渲染那一刻。</td>
 </tr>
 <tr>
@@ -236,7 +236,7 @@
 <span class="line"><span style="color:#9ECBFF">            const s = JSON.parse(process.argv[1]);</span></span>
 <span class="line"><span style="color:#9ECBFF">            const rows = Object.entries(s).slice(0, 8)</span></span>
 <span class="line"><span style="color:#9ECBFF">              .map(([k, v]) => `${k.replace(/,/g, " ")}:${v.code}`).join(";");</span></span>
-<span class="line"><span style="color:#9ECBFF">            console.log("https://x-cmd.com/draw?type=table&#x26;cols=crate&#x26;rows=" + encodeURIComponent(rows));</span></span>
+<span class="line"><span style="color:#9ECBFF">            console.log("https://www.x-cmd.com/draw?type=table&#x26;cols=crate&#x26;rows=" + encodeURIComponent(rows));</span></span>
 <span class="line"><span style="color:#9ECBFF">          ' "$stats")</span></span>
 <span class="line"><span style="color:#9ECBFF">          {</span></span>
 <span class="line"><span style="color:#9ECBFF">            echo "### Code size by crate"</span></span>
@@ -294,7 +294,7 @@
 <span class="line"><span style="color:#85E89D">        env</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#85E89D">          GH_TOKEN</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">${{ secrets.GITHUB_TOKEN }}</span></span>
 <span class="line"><span style="color:#85E89D">        run</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
-<span class="line"><span style="color:#9ECBFF">          url="https://x-cmd.com/draw?type=hbar&#x26;labels=core,cli,docs&#x26;values=10192,2044,3180"</span></span>
+<span class="line"><span style="color:#9ECBFF">          url="https://www.x-cmd.com/draw?type=hbar&#x26;labels=core,cli,docs&#x26;values=10192,2044,3180"</span></span>
 <span class="line"><span style="color:#9ECBFF">          body=$(printf '### Size by module\n\n![Size by module](%s)\n' "$url")</span></span>
 <span class="line"><span style="color:#9ECBFF">          gh pr comment "$PR_NUMBER" --body "$body"</span></span>
 <span class="line"></span></code></pre>

@@ -18,7 +18,7 @@ So there are exactly three ways to put a chart in a job summary:
 | Approach | How | Cost |
 |---|---|---|
 | **Text chart** | append a fenced code block of characters | Monospace only, but it always works and it needs no upload. |
-| **Hosted image** | append `![alt](https://x-cmd.com/draw?type=…)` | The URL is public, and the data is frozen at render time. |
+| **Hosted image** | append `![alt](https://www.x-cmd.com/draw?type=…)` | The URL is public, and the data is frozen at render time. |
 | **Committed SVG** | render the SVG in the job, commit or upload it, link the raw URL | The most work, the most control, and the only option for private data. |
 
 ## Recipe A — a text chart in the summary
@@ -79,7 +79,7 @@ jobs:
             const s = JSON.parse(process.argv[1]);
             const rows = Object.entries(s).slice(0, 8)
               .map(([k, v]) => `${k.replace(/,/g, " ")}:${v.code}`).join(";");
-            console.log("https://x-cmd.com/draw?type=hbar&cols=crate&rows=" + encodeURIComponent(rows));
+            console.log("https://www.x-cmd.com/draw?type=hbar&cols=crate&rows=" + encodeURIComponent(rows));
           ' "$stats")
           {
             echo "### Code size by crate"
@@ -144,7 +144,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          url="https://x-cmd.com/draw?type=hbar&labels=core,cli,docs&values=10192,2044,3180"
+          url="https://www.x-cmd.com/draw?type=hbar&labels=core,cli,docs&values=10192,2044,3180"
           body=$(printf '### Size by module\n\n![Size by module](%s)\n' "$url")
           gh pr comment "$PR_NUMBER" --body "$body"
 ```

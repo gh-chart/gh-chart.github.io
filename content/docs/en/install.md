@@ -63,7 +63,7 @@ From those two answers comes the tier: a text chart, a Mermaid block, or an x-cm
 ## What it hands off
 
 - **`mermaid-cookbook`** — when the diagram *type* or the Mermaid *syntax* is the hard part. Gallery: <https://x-cmd.com/mermaid/gallery>
-- **`x-cmd draw`** — when the answer is a data chart, a dense architecture diagram, or anything that must survive outside the browser. Explorer: <https://x-cmd.com/draw/explore>
+- **`x-cmd draw`** — when the answer is a data chart, a dense architecture diagram, or anything that must survive outside the browser. Explorer: <https://www.x-cmd.com/draw/explore>
 
 ## Keeping it honest
 

@@ -63,7 +63,7 @@ Agent 被要求在画图之前做两件事：
 ## 它会移交给谁
 
 - **`mermaid-cookbook`** —— 当难点是图型或 Mermaid 语法。案例库：<https://x-cmd.com/mermaid/gallery>
-- **`x-cmd draw`** —— 当答案是数据图、稠密架构图，或者任何要离开浏览器还活着的图。编辑器：<https://x-cmd.com/draw/explore>
+- **`x-cmd draw`** —— 当答案是数据图、稠密架构图，或者任何要离开浏览器还活着的图。编辑器：<https://www.x-cmd.com/draw/explore>
 
 ## 怎么让它保持诚实
 

@@ -159,7 +159,7 @@
 <p>x-cmd draw is a renderer that takes the whole chart — data and styling — in a URL, and returns SVG. No account, no API key, no upload. The URL <em>is</em> the chart.</p>
 <p>That single property is why it beats a screenshot: the numbers stay readable, a diff shows a change in the data, and an agent can read the link and edit it without ever recognising an image.</p>
 <h2 id="the-shortest-possible-chart" tabindex="-1">The shortest possible chart</h2>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw?type=pie&#x26;labels=TS,Py,Go&#x26;values=4821,2312,980</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://www.x-cmd.com/draw?type=pie&#x26;labels=TS,Py,Go&#x26;values=4821,2312,980</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>Swap <code>type</code> and you swap the chart. Every data chart takes the same shape.</p>
 <h2 id="the-chart-types" tabindex="-1">The chart types</h2>
@@ -299,9 +299,9 @@
 </tr>
 </tbody>
 </table></div><p>A minimal architecture diagram:</p>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw/arch2?n=web;fe;Web app;Your browser;r0c0&#x26;n=api;be;API;Cloudflare Worker;r0c1&#x26;e=web;api;GET /draw?type=pie</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://www.x-cmd.com/draw/arch2?n=web;fe;Web+app;Your+browser;r0c0&#x26;n=api;be;API;Cloudflare+Worker;r0c1&#x26;e=web;api;GET+/draw?type=pie</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>The node format is <code>id;icon;label;detail;row;col</code>; the edge format is <code>from;to;label</code>. Labels must not contain <code>;</code> or <code>:</code> — use <code>%0A</code> for a line break.</p>
+<p>The node format is <code>id;type;label;detail;position</code>; the edge format is <code>from;to;label</code>. The type is one of <code>ext</code> <code>fe</code> <code>be</code> <code>db</code> <code>cloud</code> <code>sec</code> <code>bus</code> <code>svc</code> — an unknown type is a 400, not a wrong-looking icon. Labels must not contain <code>;</code> or <code>:</code> — use <code>%0A</code> for a line break.</p>
 <h2 id="rendering-locally" tabindex="-1">Rendering locally</h2>
 <p>The hosted service is convenient and public. When the data cannot be published, render it yourself:</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> npm</span><span style="color:#9ECBFF"> i</span><span style="color:#79B8FF"> -g</span><span style="color:#9ECBFF"> @x-cmd/draw</span></span>
@@ -351,17 +351,18 @@
 </tr>
 <tr>
 <td>A link that never changes</td>
-<td>POST a short link — <code>/draw/c/&lt;hash&gt;</code>, content-addressed and immutable</td>
+<td>POST a short link — <code>/draw/c/&lt;hash&gt;</code>, content-addressed and immutable (the POST endpoint was down when this was measured; check before relying on it)</td>
 </tr>
 </tbody>
-</table></div><p><code>v=N</code> pins the renderer version parameter. It does not promise the output stays byte-identical across a deployment.</p>
+</table></div><p>The bare <code>https://x-cmd.com/draw</code> redirects to <code>https://www.x-cmd.com/draw</code>; use the <code>www</code> form in image embeds so nothing has to follow a redirect.</p>
+<p><code>v=N</code> pins the renderer version parameter. It does not promise the output stays byte-identical across a deployment.</p>
 <h2 id="two-things-that-go-wrong" tabindex="-1">Two things that go wrong</h2>
 <p><strong>The hosted URL is public.</strong> Do not put passwords, tokens, personal data, internal architecture, or unapproved internal statistics into it. Render locally instead.</p>
 <p><strong>The data does not update itself.</strong> A draw URL freezes the data at render time. If the number changes, the URL has to be regenerated — nothing re-renders in place.</p>
 <h2 id="the-skills-reference" tabindex="-1">The skill's reference</h2>
 <p>The <code>gh-chart</code> skill carries eight worked recipes in <code>references/x-cmd-draw-recipes.md</code> — benchmark scatter, download trend, architecture diagram, coverage table, a release-notes bar chart, a CI summary PNG, a local render for private data, and a short link.</p>
 <ul>
-<li>Explorer: <a href="https://x-cmd.com/draw/explore">https://x-cmd.com/draw/explore</a></li>
+<li>Explorer: <a href="https://www.x-cmd.com/draw/explore">https://www.x-cmd.com/draw/explore</a></li>
 <li>Repository: <a href="https://github.com/x-cmd/draw">https://github.com/x-cmd/draw</a></li>
 <li>The full skill: <a href="https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw">https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw</a></li>
 </ul>

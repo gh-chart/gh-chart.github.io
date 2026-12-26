@@ -48,7 +48,7 @@ The skill does not try to be everything. It hands off, and it says so.
 
 **To `x-cmd draw`** when the answer is a data chart, a dense architecture diagram, or anything that has to survive outside the browser. Draw is the renderer that takes data and styling in a URL and returns SVG — no account, no API key, no upload.
 
-- Explorer: <https://x-cmd.com/draw/explore>
+- Explorer: <https://www.x-cmd.com/draw/explore>
 - Repository: <https://github.com/x-cmd/draw>
 
 ## Two habits that save the most time

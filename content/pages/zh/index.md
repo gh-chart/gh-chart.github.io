@@ -73,7 +73,7 @@ flowchart LR
 **换成 x-cmd draw**，同一份结构是一个 URL，浏览器、终端、邮件、PDF 全都能渲染：
 
 ```console
-$ curl -s "https://x-cmd.com/draw/arch2?n=cli;cli;The+gh+CLI;r0c0&n=api;api;The+GitHub+API;r0c1&e=cli;api;GET+/repos" -o pr-42.svg
+$ curl -s "https://www.x-cmd.com/draw/arch2?n=cli;fe;The+gh+CLI;Your+terminal;r0c0&n=api;be;The+GitHub+API;Cloudflare+Worker;r0c1&e=cli;api;GET+/repos" -o pr-42.svg
 ```
 
 这个 URL **就是**那张图。它可 diff、可评审，Agent 能从里面读出数据并改掉 —— 不用图像识别，也不用对着截图重画一遍。

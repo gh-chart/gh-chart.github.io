@@ -159,7 +159,7 @@
 <p>x-cmd draw 是一个渲染器：整张图 —— 数据和样式 —— 写进 URL，返回 SVG。不要账号、不要 API key、不要上传。<strong>URL 就是那张图。</strong></p>
 <p>就这一条性质，让它赢过截图：数字始终可读，diff 显示的是数据的变化，Agent 读得懂那个链接并且能改，全程不需要识别图像。</p>
 <h2 id="最短的一张图" tabindex="-1">最短的一张图</h2>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw?type=pie&#x26;labels=TS,Py,Go&#x26;values=4821,2312,980</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://www.x-cmd.com/draw?type=pie&#x26;labels=TS,Py,Go&#x26;values=4821,2312,980</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>换 <code>type</code> 就是换图。数据图的结构都是同一个样。</p>
 <h2 id="图表类型" tabindex="-1">图表类型</h2>
@@ -299,9 +299,9 @@
 </tr>
 </tbody>
 </table></div><p>一张最小的架构图：</p>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://x-cmd.com/draw/arch2?n=web;fe;Web app;Your browser;r0c0&#x26;n=api;be;API;Cloudflare Worker;r0c1&#x26;e=web;api;GET /draw?type=pie</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>https://www.x-cmd.com/draw/arch2?n=web;fe;Web+app;Your+browser;r0c0&#x26;n=api;be;API;Cloudflare+Worker;r0c1&#x26;e=web;api;GET+/draw?type=pie</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>节点格式是 <code>id;图标;标签;说明;行;列</code>，连线格式是 <code>from;to;标签</code>。标签里不能出现 <code>;</code> 和 <code>:</code>；换行用 <code>%0A</code>。</p>
+<p>节点格式是 <code>id;类型;标签;说明;位置</code>，连线格式是 <code>from;to;标签</code>。类型只能是 <code>ext</code> <code>fe</code> <code>be</code> <code>db</code> <code>cloud</code> <code>sec</code> <code>bus</code> <code>svc</code> 之一 —— 写错类型会得到 400，而不是一个长得不对的图标。标签里不能出现 <code>;</code> 和 <code>:</code>；换行用 <code>%0A</code>。</p>
 <h2 id="本地渲染" tabindex="-1">本地渲染</h2>
 <p>托管服务好用，但它是公开的。数据不能公开时，自己渲染：</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> npm</span><span style="color:#9ECBFF"> i</span><span style="color:#79B8FF"> -g</span><span style="color:#9ECBFF"> @x-cmd/draw</span></span>
@@ -351,17 +351,18 @@
 </tr>
 <tr>
 <td>永不变的链接</td>
-<td>POST 一个短链 —— <code>/draw/c/&lt;hash&gt;</code>，内容寻址、不可变</td>
+<td>POST 一个短链 —— <code>/draw/c/&lt;hash&gt;</code>，内容寻址、不可变（实测时这个接口不可用，用之前先探一次）</td>
 </tr>
 </tbody>
-</table></div><p><code>v=N</code> 固定渲染器版本参数，但它不承诺部署演进之后输出还一模一样。</p>
+</table></div><p>裸域 <code>https://x-cmd.com/draw</code> 会跳到 <code>https://www.x-cmd.com/draw</code>；嵌图片时用带 <code>www</code> 的那个，省掉一跳。</p>
+<p><code>v=N</code> 固定渲染器版本参数，但它不承诺部署演进之后输出还一模一样。</p>
 <h2 id="两个容易踩的坑" tabindex="-1">两个容易踩的坑</h2>
 <p><strong>托管 URL 是公开的。</strong> 不要把密码、令牌、个人数据、内部架构、未经批准的内部统计写进去。本地渲染。</p>
 <p><strong>数据不会自己更新。</strong> draw URL 把数据冻结在渲染那一刻。数字变了，URL 就得重新生成 —— 没有任何东西会原地重画。</p>
 <h2 id="技能里的参考" tabindex="-1">技能里的参考</h2>
 <p><code>gh-chart</code> 技能在 <code>references/x-cmd-draw-recipes.md</code> 里带了八个实例：benchmark 散点、下载趋势、架构图、覆盖率表、Release Notes 条形图、CI 摘要 PNG、私密数据的本地渲染，以及短链。</p>
 <ul>
-<li>编辑器：<a href="https://x-cmd.com/draw/explore">https://x-cmd.com/draw/explore</a></li>
+<li>编辑器：<a href="https://www.x-cmd.com/draw/explore">https://www.x-cmd.com/draw/explore</a></li>
 <li>仓库：<a href="https://github.com/x-cmd/draw">https://github.com/x-cmd/draw</a></li>
 <li>完整技能：<a href="https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw">https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw</a></li>
 </ul>

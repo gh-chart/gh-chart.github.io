@@ -203,7 +203,7 @@
 <span class="line"><span style="color:#B392F0">  API</span><span style="color:#79B8FF"> --</span><span style="color:#F97583">></span><span style="color:#9ECBFF"> CACHE[</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Cache</span><span style="color:#E1E4E8">)</span><span style="color:#9ECBFF">]</span></span>
 <span class="line"></span></code></pre>
 <p><strong>换成 x-cmd draw</strong>，同一份结构是一个 URL，浏览器、终端、邮件、PDF 全都能渲染：</p>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> curl</span><span style="color:#79B8FF"> -s</span><span style="color:#9ECBFF"> "https://x-cmd.com/draw/arch2?n=cli;cli;The+gh+CLI;r0c0&#x26;n=api;api;The+GitHub+API;r0c1&#x26;e=cli;api;GET+/repos"</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> pr-42.svg</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> curl</span><span style="color:#79B8FF"> -s</span><span style="color:#9ECBFF"> "https://www.x-cmd.com/draw/arch2?n=cli;fe;The+gh+CLI;Your+terminal;r0c0&#x26;n=api;be;The+GitHub+API;Cloudflare+Worker;r0c1&#x26;e=cli;api;GET+/repos"</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> pr-42.svg</span></span>
 <span class="line"></span></code></pre>
 <p>这个 URL <strong>就是</strong>那张图。它可 diff、可评审，Agent 能从里面读出数据并改掉 —— 不用图像识别，也不用对着截图重画一遍。</p>
 <h2 id="技能里有什么" tabindex="-1">技能里有什么</h2>

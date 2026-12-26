@@ -12,7 +12,7 @@ That single property is why it beats a screenshot: the numbers stay readable, a 
 ## The shortest possible chart
 
 ```text
-https://x-cmd.com/draw?type=pie&labels=TS,Py,Go&values=4821,2312,980
+https://www.x-cmd.com/draw?type=pie&labels=TS,Py,Go&values=4821,2312,980
 ```
 
 Swap `type` and you swap the chart. Every data chart takes the same shape.
@@ -57,10 +57,10 @@ These have their own endpoints, and they take `n=` (nodes), `e=` (edges) and `b=
 A minimal architecture diagram:
 
 ```text
-https://x-cmd.com/draw/arch2?n=web;fe;Web app;Your browser;r0c0&n=api;be;API;Cloudflare Worker;r0c1&e=web;api;GET /draw?type=pie
+https://www.x-cmd.com/draw/arch2?n=web;fe;Web+app;Your+browser;r0c0&n=api;be;API;Cloudflare+Worker;r0c1&e=web;api;GET+/draw?type=pie
 ```
 
-The node format is `id;icon;label;detail;row;col`; the edge format is `from;to;label`. Labels must not contain `;` or `:` — use `%0A` for a line break.
+The node format is `id;type;label;detail;position`; the edge format is `from;to;label`. The type is one of `ext` `fe` `be` `db` `cloud` `sec` `bus` `svc` — an unknown type is a 400, not a wrong-looking icon. Labels must not contain `;` or `:` — use `%0A` for a line break.
 
 ## Rendering locally
 
@@ -100,7 +100,9 @@ Two classes of character, and they behave differently.
 | Markdown, web page | `![alt](render URL)` |
 | Email, Slack, PowerPoint, Word | add `format=png&scale=2` |
 | Long-lived or private | render the SVG in CI and commit it |
-| A link that never changes | POST a short link — `/draw/c/<hash>`, content-addressed and immutable |
+| A link that never changes | POST a short link — `/draw/c/<hash>`, content-addressed and immutable (the POST endpoint was down when this was measured; check before relying on it) |
+
+The bare `https://x-cmd.com/draw` redirects to `https://www.x-cmd.com/draw`; use the `www` form in image embeds so nothing has to follow a redirect.
 
 `v=N` pins the renderer version parameter. It does not promise the output stays byte-identical across a deployment.
 
@@ -114,6 +116,6 @@ Two classes of character, and they behave differently.
 
 The `gh-chart` skill carries eight worked recipes in `references/x-cmd-draw-recipes.md` — benchmark scatter, download trend, architecture diagram, coverage table, a release-notes bar chart, a CI summary PNG, a local render for private data, and a short link.
 
-- Explorer: <https://x-cmd.com/draw/explore>
+- Explorer: <https://www.x-cmd.com/draw/explore>
 - Repository: <https://github.com/x-cmd/draw>
 - The full skill: <https://github.com/x-cmd/draw/tree/main/skills/x-cmd-draw>

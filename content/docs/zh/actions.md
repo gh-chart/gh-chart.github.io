@@ -18,7 +18,7 @@ order: 6
 | 做法 | 怎么做 | 代价 |
 |---|---|---|
 | **文本图** | 追加一段围栏代码块，里面是字符 | 只有等宽字体，但永远能用，也不用上传。 |
-| **托管图片** | 追加 `![alt](https://x-cmd.com/draw?type=…)` | URL 公开，数据冻结在渲染那一刻。 |
+| **托管图片** | 追加 `![alt](https://www.x-cmd.com/draw?type=…)` | URL 公开，数据冻结在渲染那一刻。 |
 | **提交进仓库的 SVG** | 渲染 SVG，提交或上传，再链 raw URL | 工作量最大、控制力最强，也是私密数据唯一的路。 |
 
 ## 实例 A —— 摘要里的文本图
@@ -79,7 +79,7 @@ jobs:
             const s = JSON.parse(process.argv[1]);
             const rows = Object.entries(s).slice(0, 8)
               .map(([k, v]) => `${k.replace(/,/g, " ")}:${v.code}`).join(";");
-            console.log("https://x-cmd.com/draw?type=table&cols=crate&rows=" + encodeURIComponent(rows));
+            console.log("https://www.x-cmd.com/draw?type=table&cols=crate&rows=" + encodeURIComponent(rows));
           ' "$stats")
           {
             echo "### Code size by crate"
@@ -144,7 +144,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          url="https://x-cmd.com/draw?type=hbar&labels=core,cli,docs&values=10192,2044,3180"
+          url="https://www.x-cmd.com/draw?type=hbar&labels=core,cli,docs&values=10192,2044,3180"
           body=$(printf '### Size by module\n\n![Size by module](%s)\n' "$url")
           gh pr comment "$PR_NUMBER" --body "$body"
 ```
